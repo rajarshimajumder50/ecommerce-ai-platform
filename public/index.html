@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love Ecommerce AI — Smart Pricing &amp; Product Intelligence Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 20 20"><path d="M10 2L2 7l8 5 8-5-8-5zM2 13l8 5 8-5M2 10l8 5 8-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">I Love Ecommerce</div>
+        <span class="brand-badge">AI SaaS Platform</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Core Workspace</div>
+      <button class="nav-item active" data-tab="pricing-tab" onclick="switchTab('pricing-tab', 'Smart Pricing Calculator &amp; AI Advisor')">
+        <span class="nav-icon">🧮</span> Pricing &amp; AI Advisor
+      </button>
+      <button class="nav-item" data-tab="copy-tab" onclick="switchTab('copy-tab', 'AI Product Description Generator')">
+        <span class="nav-icon">✍️</span> AI Description Studio
+      </button>
+      <button class="nav-item" data-tab="image-tab" onclick="switchTab('image-tab', 'AI Product Image Studio (1:1 White Studio)')">
+        <span class="nav-icon">📸</span> AI Product Image Studio
+      </button>
+      <button class="nav-item" data-tab="intel-tab" onclick="switchTab('intel-tab', 'AI Product Intelligence &amp; Market Fit')">
+        <span class="nav-icon">🧠</span> Product Intelligence
+      </button>
+
+      <div class="nav-section-label">Business Insights</div>
+      <button class="nav-item" data-tab="analytics-tab" onclick="switchTab('analytics-tab', 'Sales &amp; Profit Analytics Dashboard')">
+        <span class="nav-icon">📊</span> Analytics Dashboard
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-status-box">
+        <div style="font-weight:700; color:var(--ink); margin-bottom:2px;">API Connection Status</div>
+        <div class="status-row">
+          <span><span class="status-dot" id="dot-gemini"></span>Gemini AI</span>
+          <span id="status-gemini" style="font-weight:600;">Checking...</span>
+        </div>
+        <div class="status-row">
+          <span><span class="status-dot" id="dot-photoroom"></span>Image Studio</span>
+          <span id="status-photoroom" style="font-weight:600;">Checking...</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN APP SHELL -->
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">☰</button>
+        <div class="page-heading" id="topbar-title">Smart Pricing Calculator &amp; AI Advisor</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" onclick="openModal('about-modal')">About Team</button>
+        <button class="btn-primary-sm" onclick="openModal('queries-modal')">Queries</button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content-wrap">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: PRICING CALCULATOR + FEATURE 1: AI PRICING ADVISOR -->
+      <!-- ========================================================= -->
+      <section class="tab-panel active" id="pricing-tab">
+        <div class="hero-banner">
+          <div>
+            <h1>Set the right price, every time — powered by AI.</h1>
+            <p>Preserve your exact GST, commission, shipping, and return buffer math, enhanced with real-time AI competitor benchmarking and profit strategy.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- LEFT: CALCULATOR INPUTS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">🧮</div>
+                <div>
+                  <div class="card-title">Pricing &amp; Cost Calculator</div>
+                  <div class="card-subtitle">Enter product costs, marketplace commission &amp; competitor price</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="calculator-grid">
+                <div class="section-divider"><span>Product &amp; Income Goal</span><hr></div>
+
+                <div class="field">
+                  <label class="field-label" for="prod-name">Product Name <span class="unit">(Optional)</span></label>
+                  <input type="text" id="prod-name" placeholder="e.g. Cotton Oversized T-Shirt" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="income">Monthly Target Income <span class="unit">(₹)</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="income" value="50000" placeholder="50000" min="0" />
+                  </div>
+                </div>
+
+                <div class="section-divider"><span>Unit Cost Inputs</span><hr></div>
+
+                <div class="field">
+                  <label class="field-label" for="raw">Raw Cost / Unit <span class="unit">(₹)</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="raw" value="180" placeholder="100" min="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="packaging">Packaging Cost <span class="unit">(₹)</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="packaging" value="15" placeholder="12" min="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="shipping">Shipping Charge <span class="unit">(₹)</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="shipping" value="45" placeholder="20" min="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="returns">Return Rate <span class="unit">(%)</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="returns" value="10" placeholder="10" min="0" max="100" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="section-divider"><span>Tax, Margins &amp; Competitor</span><hr></div>
+
+                <div class="field">
+                  <label class="field-label" for="gst">GST Rate <span class="unit">(%)</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="gst" value="18" placeholder="18" min="0" max="100" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="profit">Desired Profit Margin <span class="unit">(%)</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="profit" value="22" placeholder="20" min="0" max="95" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="competitor-price">Competitor Price <span class="unit">(₹ Optional)</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="competitor-price" placeholder="e.g. 449" min="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="commission">Commission Rate <span class="unit">(%)</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="commission" value="15" placeholder="10" min="0" max="100" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
+                  <div class="field-label">Quick Fill Marketplace Commission</div>
+                  <div class="platform-pills">
+                    <button type="button" class="plat-btn" onclick="setPlatform('Amazon', 15)">🟠 Amazon 15%</button>
+                    <button type="button" class="plat-btn" onclick="setPlatform('Flipkart', 12)">🔵 Flipkart 12%</button>
+                    <button type="button" class="plat-btn" onclick="setPlatform('Meesho', 10)">🟣 Meesho 10%</button>
+                    <button type="button" class="plat-btn" onclick="setPlatform('Myntra', 18)">🔴 Myntra 18%</button>
+                    <button type="button" class="plat-btn" onclick="setPlatform('Snapdeal', 14)">🟥 Snapdeal 14%</button>
+                    <button type="button" class="plat-btn" onclick="setPlatform('Nykaa', 20)">🩷 Nykaa 20%</button>
+                  </div>
+                  <div id="platform-tag" style="display:none; font-size:0.74rem; color:var(--accent); margin-top:4px;">
+                    ✔ <span id="platform-name"></span> applied
+                    <button type="button" onclick="clearPlatform()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.74rem;margin-left:6px;">Clear</button>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" class="calc-btn" onclick="calculate()">
+                    Calculate Optimal Price
+                  </button>
+                  <button type="button" class="calc-btn ai-btn" id="btn-ai-pricing" onclick="runAIPricingAdvisor()">
+                    ✨ Ask AI Pricing Advisor
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: RESULTS + AI ADVISOR -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-header-left">
+                  <div class="card-header-icon">📈</div>
+                  <div>
+                    <div class="card-title">Calculation Results &amp; Breakdown</div>
+                    <div class="card-subtitle">Instant mathematical unit economics</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-ghost" onclick="saveCurrentProductToAnalytics()">+ Add to Dashboard</button>
+              </div>
+              <div class="card-body">
+                <div class="results-grid">
+                  <div class="stat-card primary">
+                    <div class="stat-label">Selling Price</div>
+                    <div class="stat-value primary" id="res-price">—</div>
+                    <div class="stat-note">Recommended per unit</div>
+                  </div>
+                  <div class="stat-card success">
+                    <div class="stat-label">Net Profit / Order</div>
+                    <div class="stat-value success" id="res-profit">—</div>
+                    <div class="stat-note">After all deductions</div>
+                  </div>
+                  <div class="stat-card warning">
+                    <div class="stat-label">Orders Needed</div>
+                    <div class="stat-value warning" id="res-orders">—</div>
+                    <div class="stat-note">To hit monthly target</div>
+                  </div>
+                  <div class="stat-card neutral">
+                    <div class="stat-label">Daily Orders</div>
+                    <div class="stat-value" id="res-daily">—</div>
+                    <div class="stat-note">Across 30 days</div>
+                  </div>
+                </div>
+
+                <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px;">Cost Breakdown</div>
+                <div class="breakdown-row"><span class="label">Raw Material</span><span class="value" id="b-raw">—</span></div>
+                <div class="breakdown-row"><span class="label">Packaging</span><span class="value" id="b-pkg">—</span></div>
+                <div class="breakdown-row"><span class="label">Shipping</span><span class="value" id="b-ship">—</span></div>
+                <div class="breakdown-row"><span class="label">GST (<span id="b-gst-pct">18</span>%)</span><span class="value" id="b-gst">—</span></div>
+                <div class="breakdown-row"><span class="label">Commission (<span id="b-comm-pct">15</span>%)</span><span class="value" id="b-comm">—</span></div>
+                <div class="breakdown-row"><span class="label">Return Cost Buffer</span><span class="value" id="b-ret">—</span></div>
+                <div class="breakdown-row total"><span class="label">Total Cost / Unit</span><span class="value" id="b-total">—</span></div>
+
+                <div class="insight-box">
+                  <span>💡</span>
+                  <div id="insight-text">Enter values and click Calculate Optimal Price.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI PRICING ADVISOR RESULT CARD -->
+            <div class="card" id="ai-pricing-card" style="display:none;">
+              <div class="card-header">
+                <div class="card-header-left">
+                  <div class="card-header-icon">🤖</div>
+                  <div>
+                    <div class="card-title">AI Smart Pricing Advisor</div>
+                    <div class="card-subtitle">Strategic recommendation powered by Google Gemini</div>
+                  </div>
+                </div>
+                <span class="tag-pill" id="ai-risk-badge">Risk: Low</span>
+              </div>
+              <div class="card-body">
+                <div class="results-grid">
+                  <div class="stat-card primary">
+                    <div class="stat-label">AI Recommended Price</div>
+                    <div class="stat-value primary" id="ai-rec-price">—</div>
+                    <div class="stat-note">Psychological: <strong id="ai-psych-price">—</strong></div>
+                  </div>
+                  <div class="stat-card success">
+                    <div class="stat-label">AI Est. Profit / Unit</div>
+                    <div class="stat-value success" id="ai-est-profit">—</div>
+                    <div class="stat-note">Margin: <strong id="ai-est-margin">—</strong></div>
+                  </div>
+                </div>
+
+                <div class="ai-box">
+                  <div class="ai-box-header"><span class="ai-box-title">Why AI Recommends This Price</span></div>
+                  <p id="ai-reasoning" style="font-size:0.83rem; color:var(--ink-light);"></p>
+                </div>
+
+                <div class="ai-box">
+                  <div class="ai-box-header"><span class="ai-box-title">Competitor &amp; Market Benchmark</span></div>
+                  <p id="ai-competitor-note" style="font-size:0.83rem; color:var(--ink-light);"></p>
+                </div>
+
+                <div class="ai-box" style="margin-bottom:0;">
+                  <div class="ai-box-header"><span class="ai-box-title">Actionable Pricing Suggestions</span></div>
+                  <ul id="ai-suggestions-list" style="padding-left:1.15rem; font-size:0.82rem; color:var(--ink-light); display:flex; flex-direction:column; gap:5px;"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: FEATURE 2 - AI PRODUCT DESCRIPTION GENERATOR       -->
+      <!-- ========================================================= -->
+      <section class="tab-panel" id="copy-tab">
+        <div class="equal-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">✍️</div>
+                <div>
+                  <div class="card-title">Product Listing Input</div>
+                  <div class="card-subtitle">Generate Amazon, Flipkart &amp; D2C ready copy in seconds</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label" for="copy-name">Product Name *</label>
+                <input type="text" id="copy-name" placeholder="e.g. Insulated Stainless Steel Water Bottle 1000ml" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="copy-category">Category</label>
+                <input type="text" id="copy-category" placeholder="e.g. Home & Kitchen / Fitness" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="copy-features">Key Features &amp; Specifications</label>
+                <textarea id="copy-features" placeholder="e.g. 24 hours hot & cold, 304 food-grade steel, leak-proof lid, BPA free, matte black finish"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="copy-audience">Target Audience</label>
+                <input type="text" id="copy-audience" placeholder="e.g. Office commuters, gym enthusiasts, students" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="copy-tone">Writing Tone</label>
+                <select id="copy-tone">
+                  <option value="Professional & Persuasive">Professional &amp; Persuasive</option>
+                  <option value="Premium & Luxury">Premium &amp; Luxury</option>
+                  <option value="Friendly & Youthful">Friendly &amp; Youthful</option>
+                  <option value="Technical & Spec-Focused">Technical &amp; Spec-Focused</option>
+                </select>
+              </div>
+              <button type="button" class="calc-btn ai-btn" id="btn-gen-copy" onclick="generateProductCopy()">
+                ✨ Generate Product Descriptions &amp; SEO
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">📄</div>
+                <div>
+                  <div class="card-title">Generated Listing Content</div>
+                  <div class="card-subtitle">Click Copy on any section to use immediately</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" id="copy-output-area">
+              <p style="font-size:0.84rem; color:var(--ink-faint); text-align:center; padding:2.5rem 1rem;">
+                Fill in your product details on the left and click <strong>Generate Product Descriptions &amp; SEO</strong> to create titles, descriptions, keywords, and ad copy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: FEATURE 3 - AI PRODUCT IMAGE STUDIO                -->
+      <!-- ========================================================= -->
+      <section class="tab-panel" id="image-tab">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-icon">📸</div>
+              <div>
+                <div class="card-title">AI Product Image Studio (1:1 Pure White Studio Background)</div>
+                <div class="card-subtitle">Removes background, preserves 100% original product pixels/logos, adds studio lighting &amp; soft shadow</div>
+              </div>
+            </div>
+            <span class="tag-pill verified">1024×1024 Square Output</span>
+          </div>
+          <div class="card-body">
+            <div class="dropzone" id="studio-dropzone" onclick="document.getElementById('studio-file-input').click()">
+              <input type="file" id="studio-file-input" accept="image/jpeg,image/png,image/webp" hidden onchange="handleStudioFileSelect(event)" />
+              <div style="font-size:2rem; margin-bottom:6px;">🖼️</div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--ink);">Click to upload product photo or drag &amp; drop here</div>
+              <div style="font-size:0.78rem; color:var(--ink-faint); margin-top:4px;">Supports JPG, PNG, WEBP up to 8MB • Preserves exact shape, color &amp; brand label</div>
+              <div id="studio-selected-name" style="margin-top:10px; font-size:0.8rem; font-weight:600; color:var(--accent);"></div>
+            </div>
+
+            <div style="margin-top:1rem; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="calc-btn ai-btn" id="btn-process-studio" style="max-width:300px;" onclick="processStudioImage()">
+                ✨ Transform to White Studio Photo
+              </button>
+              <span style="font-size:0.76rem; color:var(--ink-faint);">Powered by PhotoRoom Segmentation AI + Sharp Studio Compositor</span>
+            </div>
+
+            <div class="studio-compare" id="studio-result-grid" style="display:none;">
+              <div class="preview-box">
+                <div class="preview-label">Before (Original Upload)</div>
+                <img id="studio-before-img" src="" alt="Original product" />
+              </div>
+              <div class="preview-box studio-white">
+                <div class="preview-label">After (1:1 Pure White Studio + Soft Shadow)</div>
+                <img id="studio-after-img" src="" alt="Studio processed product" />
+                <div style="margin-top:12px;">
+                  <a id="studio-download-btn" href="#" download="studio-product.png" class="calc-btn" style="text-decoration:none; height:40px; font-size:0.82rem;">
+                    ⬇ Download Studio PNG (1024×1024)
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: FEATURE 4 - AI PRODUCT INTELLIGENCE                -->
+      <!-- ========================================================= -->
+      <section class="tab-panel" id="intel-tab">
+        <div class="equal-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">🧠</div>
+                <div>
+                  <div class="card-title">Product Intelligence Analyzer</div>
+                  <div class="card-subtitle">Upload a product image and/or enter details for AI market insights</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label" for="intel-image">Product Image (Optional if name entered)</label>
+                <input type="file" id="intel-image" accept="image/jpeg,image/png,image/webp" style="padding:8px;" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="intel-name">Product Name</label>
+                <input type="text" id="intel-name" placeholder="e.g. Handcrafted Leather Wallet" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="intel-notes">Additional Notes / Material / Specs</label>
+                <textarea id="intel-notes" placeholder="e.g. Genuine brown leather, RFID blocking, 6 card slots"></textarea>
+              </div>
+              <button type="button" class="calc-btn ai-btn" id="btn-run-intel" onclick="runProductIntelligence()">
+                🔍 Analyze Product Intelligence
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">📋</div>
+                <div>
+                  <div class="card-title">Intelligence Report</div>
+                  <div class="card-subtitle">Verified observations separated from AI market estimates</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" id="intel-output-area">
+              <p style="font-size:0.84rem; color:var(--ink-faint); text-align:center; padding:2.5rem 1rem;">
+                Upload a product image or enter product details to detect characteristics, category, tags, target customers, and listing tips.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: FEATURE 5 - SALES & PROFIT ANALYTICS DASHBOARD     -->
+      <!-- ========================================================= -->
+      <section class="tab-panel" id="analytics-tab">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1.25rem;">
+          <div>
+            <span class="tag-pill estimate" id="analytics-data-badge">⚠️ Demo Sample Dataset Loaded</span>
+            <span style="font-size:0.78rem; color:var(--ink-light); margin-left:8px;">Use "+ Add to Dashboard" in the Pricing Calculator to add your real calculated products.</span>
+          </div>
+          <button type="button" class="btn-ghost" onclick="resetDemoAnalytics()">Reset to Sample Demo Data</button>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="stat-card primary">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value primary" id="kpi-revenue">₹0</div>
+            <div class="stat-note">Across listed products</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-label">Total Net Profit</div>
+            <div class="stat-value success" id="kpi-profit">₹0</div>
+            <div class="stat-note">After costs &amp; deductions</div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value warning" id="kpi-products">0</div>
+            <div class="stat-note">Active SKUs tracked</div>
+          </div>
+          <div class="stat-card neutral">
+            <div class="stat-label">Avg Profit Margin</div>
+            <div class="stat-value" id="kpi-margin">0%</div>
+            <div class="stat-note">Portfolio average</div>
+          </div>
+        </div>
+
+        <div class="equal-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">📊</div>
+                <div>
+                  <div class="card-title">Product-Wise Revenue vs Profit (₹)</div>
+                  <div class="card-subtitle">Comparison across tracked products</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="revenueProfitChart" height="230"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <div class="card-header-icon">📈</div>
+                <div>
+                  <div class="card-title">Sales Performance &amp; Margin Share</div>
+                  <div class="card-subtitle">Units sold by product</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="salesPerformanceChart" height="230"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-icon">🧾</div>
+              <div>
+                <div class="card-title">Tracked Product Portfolio</div>
+                <div class="card-subtitle">Clear distinction between Demo Sample Data and User-Added Products</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>Source</th>
+                  <th>Selling Price</th>
+                  <th>Total Cost</th>
+                  <th>Units Sold</th>
+                  <th>Total Revenue</th>
+                  <th>Total Profit</th>
+                  <th>Margin %</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ABOUT MODAL (Preserved from original project) -->
+  <div class="modal-backdrop" id="about-modal" onclick="if(event.target===this) closeModal('about-modal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('about-modal')">✕</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem;">
+        <div class="brand-icon"><svg viewBox="0 0 20 20"><path d="M10 2L2 7l8 5 8-5-8-5zM2 13l8 5 8-5M2 10l8 5 8-5"/></svg></div>
+        <div>
+          <div style="font-weight:700;">I Love Ecommerce AI</div>
+          <div style="font-size:0.76rem; color:var(--ink-faint);">BCA Minor Project — Full-Stack AI Platform</div>
+        </div>
+      </div>
+      <p style="font-size:0.84rem; color:var(--ink-light); margin-bottom:1rem;">
+        Built to help Indian e-commerce sellers price products accurately, generate SEO descriptions, produce 1:1 pure white studio images, and analyze business profitability.
+      </p>
+      <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px;">Founders &amp; Team</div>
+      <div style="font-size:0.83rem; color:var(--ink); display:flex; flex-direction:column; gap:6px;">
+        <div><strong>Rajarshi</strong> — Founder &amp; Lead Developer (<a href="mailto:rajarshimajumder50@gmail.com" style="color:var(--accent);">rajarshimajumder50@gmail.com</a>)</div>
+        <div><strong>Parthib</strong> — Co-Founder &amp; Developer</div>
+        <div><strong>Susmit Mitra</strong> — Developer • <strong>Saptarshi</strong> — Lead • <strong>Sanjib</strong> — Tester</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUERIES MODAL (Preserved from original project) -->
+  <div class="modal-backdrop" id="queries-modal" onclick="if(event.target===this) closeModal('queries-modal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('queries-modal')">✕</button>
+      <div style="font-weight:700; font-size:1rem; margin-bottom:4px;">Send us a Query</div>
+      <div style="font-size:0.78rem; color:var(--ink-faint); margin-bottom:1rem;">Have a question or suggestion? Let us know.</div>
+      <div class="field">
+        <label class="field-label">Your Name</label>
+        <input type="text" id="q-name" placeholder="e.g. Ravi Kumar" />
+      </div>
+      <div class="field">
+        <label class="field-label">Email Address</label>
+        <input type="email" id="q-email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label class="field-label">Query Type</label>
+        <select id="q-type">
+          <option value="">Select a topic...</option>
+          <option>Pricing Calculation Help</option>
+          <option>AI Studio / API Help</option>
+          <option>Feature Request</option>
+          <option>Bug Report</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Message</label>
+        <textarea id="q-message" placeholder="Write your message..."></textarea>
+      </div>
+      <button type="button" class="calc-btn" onclick="submitQuery()">Send Message →</button>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
